@@ -100,32 +100,43 @@ header>*{pointer-events:auto}
 .saud{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:8px 17px;border-radius:99px;animation:fadeUp .9s .1s both}
 .saud .pulse{width:7px;height:7px;border-radius:50%;background:#7CFFC4;animation:ping 2.2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(124,255,196,.45)}70%{box-shadow:0 0 0 10px rgba(124,255,196,0)}100%{box-shadow:0 0 0 0 rgba(124,255,196,0)}}
-.intro-inner h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.05;letter-spacing:-.02em;margin-top:20px;text-shadow:0 2px 30px rgba(0,0,0,.2);animation:fadeUp .9s .2s both}
+.intro-inner h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.05;letter-spacing:-.02em;margin-top:14px;text-shadow:0 2px 30px rgba(0,0,0,.2);animation:fadeUp .9s .2s both}
 .intro-inner h1 .grad{font-style:italic;color:transparent;background:linear-gradient(95deg,#FFE9A8,#fff 45%,#B8F5DC 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:gradFlow 7s ease-in-out infinite alternate}
 @keyframes gradFlow{to{background-position:100% 0}}
 .intro-sub{margin:16px auto 0;font-size:clamp(.98rem,1.5vw,1.16rem);color:rgba(255,255,255,.9);max-width:50ch;animation:fadeUp .9s .3s both}
 .intro-sub strong{color:#fff}
 
-/* card "acontecendo agora" */
-.agora{display:flex;align-items:center;gap:14px;max-width:520px;margin:26px auto 0;text-align:left;padding:12px 16px 12px 12px;border-radius:22px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 18px 40px -18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s;animation:fadeUp .9s .4s both;width:100%}
-.agora:hover{transform:translateY(-3px);background:rgba(255,255,255,.22)}
-.agora .ag-ic{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;background:var(--agbg);box-shadow:0 10px 22px -8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
-.agora .ag-tx{flex:1;min-width:0}
-.agora .ag-k{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#FFE08A}
-.agora .ag-k::before{content:"";width:6px;height:6px;border-radius:50%;background:#FFE08A;animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.3}}
-.agora .ag-t{display:block;font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.2;margin-top:2px}
-.agora .ag-s{display:block;font-size:13px;color:rgba(255,255,255,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.agora .ag-go{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);font-weight:800}
+/* leque de cards */
+.leque{position:relative;width:100%;max-width:760px;height:244px;margin:14px auto 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;animation:fadeUp .9s .35s both}
+.carta{position:absolute;left:50%;bottom:30px;width:150px;height:200px;margin-left:-75px;border-radius:24px;background:var(--cbg);border:1.5px solid rgba(255,255,255,.42);box-shadow:0 22px 44px -18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35);transform-origin:50% 112%;transition:transform .55s cubic-bezier(.2,.8,.25,1),opacity .45s,filter .45s,box-shadow .45s;display:flex;flex-direction:column;justify-content:space-between;padding:14px 14px 13px;text-align:left;overflow:hidden;color:#fff;-webkit-tap-highlight-color:transparent}
+.carta::before{content:"";position:absolute;inset:0;background:radial-gradient(160px 120px at 20% 0%,rgba(255,255,255,.28),transparent 70%);pointer-events:none}
+.carta .c-em{position:relative;font-size:36px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.carta .c-k{position:relative;display:block;font-size:8.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.carta .c-n{position:relative;display:block;font-family:var(--font-display);font-weight:600;font-size:18px;line-height:1.1;margin-top:3px}
+.carta .c-live{position:absolute;top:13px;right:12px;font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:#fff;color:var(--cdeep);padding:4px 8px;border-radius:99px}
+.carta .c-go{position:absolute;right:11px;bottom:11px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--cdeep);font-weight:800;font-size:14px;opacity:0;transform:scale(.6);transition:.35s}
+.carta.sel{box-shadow:0 30px 60px -18px rgba(0,0,0,.7),0 0 0 3px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.carta.sel .c-go{opacity:1;transform:none}
+.carta.sel .c-n{padding-right:30px}
+.carta:not(.sel){filter:brightness(.86) saturate(.92);cursor:pointer}
+.carta .c-k,.carta .c-n,.carta .c-live{transition:opacity .35s}
+.carta:not(.sel) .c-k,.carta:not(.sel) .c-n{opacity:0}
+.carta.sel{cursor:pointer}
+.leque-cap{position:relative;z-index:30;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:-4px;animation:fadeUp .9s .45s both}
+.leque-cap .lc-tx{min-width:0;max-width:420px}
+.leque-cap b{display:block;font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.2}
+.leque-cap span{display:block;font-size:13px;color:rgba(255,255,255,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-btn{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.25s}
+.lc-btn:hover{background:#fff;color:var(--ink)}
 
 /* chips "do que você precisa?" */
-.precisa{margin-top:22px;animation:fadeUp .9s .5s both}
+.precisa{margin-top:16px;animation:fadeUp .9s .5s both}
 .precisa-t{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:10px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:13.5px;font-weight:700;white-space:nowrap;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:.25s}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:13px;font-weight:700;white-space:nowrap;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:.25s}
 .chip:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
 .chip .e{font-size:15px}
-.intro-scroll{margin-top:30px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.75);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;animation:fadeUp 1s .7s both;cursor:pointer}
+.intro-scroll{margin-top:30px;display:none;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.75);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;animation:fadeUp 1s .7s both;cursor:pointer}
 .intro-scroll:hover{color:#fff}
 .mouse{width:22px;height:35px;border:2px solid currentColor;border-radius:13px;position:relative;opacity:.85}
 .mouse::before{content:"";position:absolute;top:6px;left:50%;width:4px;height:7px;margin-left:-2px;border-radius:4px;background:currentColor;animation:wheel 1.8s infinite}
@@ -272,12 +283,33 @@ header>*{pointer-events:auto}
   .orbes{display:none}
   .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:10px -14px 0;padding:2px 14px 6px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
   .chips::-webkit-scrollbar{display:none}
-  .agora .ag-t{font-size:17px}
+  .leque{height:206px;margin-top:12px}
+  .carta{width:118px;height:158px;margin-left:-59px;border-radius:20px;padding:11px 11px 10px;bottom:26px}
+  .carta .c-em{font-size:29px}
+  .carta .c-n{font-size:15px}
+  .carta .c-k{font-size:7.5px}
+  .carta .c-live{top:10px;right:9px;font-size:7px;padding:3px 6px}
+  .carta .c-go{width:26px;height:26px;font-size:12px;right:9px;bottom:9px}
+  .carta.sel .c-n{padding-right:24px}
+  .leque-cap b{font-size:17px}
+  .leque-cap span{font-size:12.5px;max-width:250px}
+  .lc-btn{width:34px;height:34px;font-size:15px}
+  .intro-sub{font-size:.95rem;margin-top:12px}
+  .intro-inner h1{margin-top:16px}
+  .precisa{margin-top:14px}
+  .intro-scroll{display:none}
   .apps{grid-template-columns:repeat(4,1fr);gap:8px}
   .app .app-ic{width:62px;height:62px;font-size:28px;border-radius:19px}
   .app .app-n{font-size:12px}
   .app .app-d{display:none}
   .dock button{min-width:68px}
+}
+@media (max-height:760px) and (max-width:900px){
+  .intro-sub{display:none}
+  .leque{height:186px}
+  .carta{width:106px;height:142px;margin-left:-53px}
+  .carta .c-em{font-size:26px}
+  .carta .c-n{font-size:14px}
 }
 @media (max-height:720px) and (max-width:900px){
   .intro-scroll{display:none}
@@ -319,7 +351,12 @@ header>*{pointer-events:auto}
       <span class="saud"><span class="pulse"></span> <span id="saudacao">Olá, Guarapuava</span></span>
       <h1>Um lugar. Todos os sites. <span class="grad">Encontre aqui.</span></h1>
       <p class="intro-sub">Os sites e serviços digitais da Prefeitura de Guarapuava, <strong>reunidos num só lugar</strong>. Deslize, escolha e entre.</p>
-      <button class="agora" id="agora"></button>
+      <div class="leque" id="leque" role="listbox" aria-label="Escolha um portal"></div>
+      <div class="leque-cap">
+        <button class="lc-btn" id="lqPrev" aria-label="Portal anterior">‹</button>
+        <div class="lc-tx" aria-live="polite"><b id="lqNome"></b><span id="lqResumo"></span></div>
+        <button class="lc-btn" id="lqNext" aria-label="Próximo portal">›</button>
+      </div>
       <div class="precisa">
         <div class="precisa-t">Do que você precisa?</div>
         <div class="chips" id="chips"></div>
@@ -687,19 +724,69 @@ function nevar(fx){
   }
 }
 
-/* ---------- abertura: card da vez, chips e orbes ---------- */
-const s0 = DESTAQUE_DA_VEZ;
-const agora = $("#agora");
-agora.style.setProperty("--agbg", s0.bgp);
-agora.innerHTML = `
-  <span class="ag-ic">${s0.emoji}</span>
-  <span class="ag-tx">
-    <span class="ag-k">${s0._agora ? "Acontecendo agora" : "Em destaque"}</span>
-    <span class="ag-t">${s0.plain}</span>
-    <span class="ag-s">${s0.resumo}</span>
-  </span>
-  <span class="ag-go">→</span>`;
-agora.onclick = () => irPara(1);
+/* ---------- abertura: leque de cards ---------- */
+const leque = $("#leque");
+const N_L = ORDEM.length;
+let lqSel = 0, lqAuto = null, lqPausa = 0;
+leque.innerHTML = ORDEM.map((s, i) => `
+  <button class="carta" data-c="${i}" role="option" style="--cbg:${s.bgp};--cdeep:${s.deep}" aria-label="${s.plain}">
+    ${s._agora ? `<span class="c-live">Agora</span>` : ""}
+    <span class="c-em">${s.emoji}</span>
+    <span><span class="c-k">${s.categoria}</span><span class="c-n">${s.plain}</span></span>
+    <span class="c-go">→</span>
+  </button>`).join("");
+const cartas = [...leque.children];
+function lqRender(){
+  const mob = matchMedia("(max-width: 900px)").matches;
+  const ang = mob ? 13 : 12, sp = mob ? 20 : 34;
+  cartas.forEach((c, i) => {
+    let d = ((i - lqSel) % N_L + N_L) % N_L;
+    if (d > N_L / 2) d -= N_L;
+    const ad = Math.abs(d);
+    c.style.transform = `translateX(${d * sp}px) translateY(${d === 0 ? -12 : ad * 6}px) rotate(${d * ang}deg) scale(${d === 0 ? 1.05 : 1 - ad * .05})`;
+    c.style.zIndex = 20 - ad;
+    c.style.opacity = ad > 3 ? 0 : 1;
+    c.style.pointerEvents = ad > 3 ? "none" : "";
+    c.classList.toggle("sel", d === 0);
+    c.setAttribute("aria-selected", d === 0);
+    c.tabIndex = d === 0 ? 0 : -1;
+  });
+  const s = ORDEM[lqSel];
+  $("#lqNome").textContent = s.plain;
+  $("#lqResumo").textContent = s.resumo;
+}
+function lqIr(n){ lqSel = ((lqSel + n) % N_L + N_L) % N_L; lqRender(); }
+function lqMexeu(){ lqPausa = Date.now(); }
+lqRender();
+addEventListener("resize", lqRender);
+$("#lqPrev").onclick = () => { lqMexeu(); lqIr(-1); };
+$("#lqNext").onclick = () => { lqMexeu(); lqIr(1); };
+
+/* arrastar para girar o leque; tocar na carta da frente abre o portal */
+let lqX = null, lqMov = 0;
+leque.addEventListener("pointerdown", e => { lqX = e.clientX; lqMov = 0; });
+leque.addEventListener("pointermove", e => {
+  if (lqX === null) return;
+  const dx = e.clientX - lqX;
+  if (Math.abs(dx) > 46){ lqIr(dx < 0 ? 1 : -1); lqX = e.clientX; lqMov++; lqMexeu(); }
+});
+addEventListener("pointerup", () => { lqX = null; });
+leque.addEventListener("click", e => {
+  const c = e.target.closest("[data-c]");
+  if (!c || lqMov) return;
+  lqMexeu();
+  const i = +c.dataset.c;
+  if (i === lqSel) irPara(i + 1);
+  else { lqSel = i; lqRender(); }
+});
+leque.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft"){ e.stopPropagation(); lqMexeu(); lqIr(-1); cartas[lqSel].focus(); }
+  if (e.key === "ArrowRight"){ e.stopPropagation(); lqMexeu(); lqIr(1); cartas[lqSel].focus(); }
+});
+/* gira sozinho devagar enquanto ninguém mexe (pausa 10 s após interação) */
+if (!reduceMotion) lqAuto = setInterval(() => {
+  if (atual === 0 && Date.now() - lqPausa > 10000 && !$("#busca").classList.contains("on")) lqIr(1);
+}, 3800);
 
 $("#orbes").innerHTML = ORDEM.slice(0, 4).map(s => `<span>${s.emoji}</span>`).join("");
 
@@ -772,6 +859,8 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowDown" || e.key === "PageDown"){ e.preventDefault(); irPara(atual + 1); }
   if (e.key === "ArrowUp" || e.key === "PageUp"){ e.preventDefault(); irPara(atual - 1); }
   if (e.key === "/"){ e.preventDefault(); abrirBusca(); }
+  if (atual === 0 && e.key === "ArrowRight"){ lqMexeu(); lqIr(1); }
+  if (atual === 0 && e.key === "ArrowLeft"){ lqMexeu(); lqIr(-1); }
 });
 
 /* ---------- prévias: carregam quando o portal se aproxima ---------- */
